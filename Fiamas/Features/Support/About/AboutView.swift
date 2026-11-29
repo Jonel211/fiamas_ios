@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AboutView: View {
     @Environment(AppRouter.self) private var router
+    @State private var isShowingGame = false
 
     private let features: [(icon: String, title: String)] = [
         ("list.bullet.rectangle", "Ver mis fiados"),
@@ -56,11 +57,18 @@ struct AboutView: View {
         }
         .fiScreenBackground()
         .toolbar(.hidden, for: .navigationBar)
+        .fullScreenCover(isPresented: $isShowingGame) {
+            FiamasMarketGameView()
+        }
     }
 
     private var brand: some View {
         VStack(spacing: 8) {
             FiamasLogo(layout: .vertical, iconHeight: 64)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    isShowingGame = true
+                }
             Text("Digitalizando la confianza")
                 .font(.poppins(14))
                 .foregroundStyle(Color.fiTextSecondary)
